@@ -1,0 +1,9 @@
+1. Creating instance for (destination service)
+cf cs destination lite salesquotation-destination
+
+2. Creating service key for salesquotation-destination (destination service)
+cf csk salesquotation-destination service-key
+
+3. Bind the service key to salesquotation-destination
+cds bind -2 salesquotation-destination:service-key
+

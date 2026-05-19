@@ -1,0 +1,37 @@
+{
+  "name": "salesquotation",
+  "version": "1.0.0",
+  "dependencies": {
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "@sap/cds-dk": "^9"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "server": {
+      "index": true
+    },
+    "requires": {
+      "[production]": {
+        "auth": "xsuaa"
+      },
+      "API_SALES_QUOTATION_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_SALES_QUOTATION_SRV",
+        "credentials": {
+          "destination": "SAP_API_HUB_PUBLIC_CLOUD",
+          "path": "/sap/opu/odata/sap/API_SALES_QUOTATION_SRV"
+        }
+      }
+    }
+  }
+}
